@@ -1,0 +1,8 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+python-multipart>=0.0.20,<1
+Pillow>=11.1,<14
+google-cloud-vision>=3.9,<4
+pyobjc-framework-Vision>=11,<13; sys_platform == "darwin"
+icalendar>=6.1,<8
+httpx>=0.28,<1

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env*
+*credentials*.json
+*service-account*.json
+data/
+node_modules/
+dist/
+.DS_Store
+*.tsbuildinfo
+.local/
