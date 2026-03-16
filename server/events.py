@@ -30,7 +30,7 @@ class Draft(BaseModel):
 def database():
     path = Path(os.getenv("EVENTSNAP_DB", "data/calendar.sqlite"))
     path.parent.mkdir(exist_ok=True, parents=True)
-    with closing(sqlite3.connect(path)) as db:
+    with closing(sqlite3.connect(path, check_same_thread=False)) as db:
         db.row_factory = sqlite3.Row
         db.execute("""CREATE TABLE IF NOT EXISTS events (
             calendar TEXT NOT NULL, id TEXT PRIMARY KEY, title TEXT, location TEXT,

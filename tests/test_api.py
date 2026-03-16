@@ -2,6 +2,7 @@ import io
 import os
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
@@ -42,6 +43,13 @@ class CalendarTest(unittest.TestCase):
         self.assertEqual(item.decoded("dtstart").isoformat(), "2027-01-21T01:00:00+00:00")
         self.assertEqual(self.user.delete(path).status_code, 204)
         self.assertNotIn(b"VEVENT", other.get(data["feed"]).content)
+
+    def test_parallel_saves(self):
+        self.user.get("/api/events")
+        with ThreadPoolExecutor(max_workers=6) as workers:
+            replies = list(workers.map(lambda _: self.user.post("/api/events", json=self.draft), range(12)))
+        self.assertTrue(all(reply.status_code == 201 for reply in replies))
+        self.assertEqual(len(self.user.get("/api/events").json()["items"]), 12)
 
     def test_invalid_dates(self):
         for end in ["2027-01-20T17:00:00-08:00", "2027-01-20T20:00:00"]:
