@@ -3,8 +3,10 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .env*
-*credentials*.json
-*service-account*.json
+*.json
+!package.json
+!package-lock.json
+!tsconfig.json
 data/
 node_modules/
 dist/
