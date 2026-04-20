@@ -34,7 +34,11 @@ def google_text(data: bytes) -> str:
         result = client.text_detection(image=vision.Image(content=data), timeout=20, retry=None)
         if result.error.message:
             raise RuntimeError(result.error.message)
-        return result.full_text_annotation.text
+        text = result.full_text_annotation.text
+        if not text.strip() and result.text_annotations:
+            # The first annotation contains the full string. The rest are words.
+            return result.text_annotations[0].description
+        return text
 
 
 def mac_text(data: bytes) -> str:

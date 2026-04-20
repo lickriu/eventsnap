@@ -21,7 +21,7 @@ Open http://127.0.0.1:8000. For frontend changes, run `npm run dev` in another t
 
 On macOS the default is Apple Vision. Elsewhere you can paste text without setting anything up.
 
-To use Google Cloud Vision, enable the Vision API in your Google Cloud project and set up Application Default Credentials. For local development, run `gcloud auth application-default login`, then start the server with:
+To use Google Cloud Vision, enable the Vision API in your Google Cloud project. For local development, run `gcloud auth application-default login` to set up Application Default Credentials.
 
 ```sh
 EVENTSNAP_OCR=google uvicorn server.main:app --no-access-log
